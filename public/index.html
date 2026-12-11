@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auralis — Website Design Intelligence</title>
+  <meta name="description" content="Auralis audits any website against 58 design, trust and conversion checkpoints and delivers a prioritised plan to make it more attractive.">
+  <meta name="theme-color" content="#0a0b0f">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="aura" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="/" class="brand" aria-label="Auralis home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb38a"/><stop offset="1" stop-color="#ff5a2e"/></linearGradient></defs>
+        <path d="M16 2 30 16 16 30 2 16Z" fill="none" stroke="url(#g)" stroke-width="2.2"/>
+        <path d="M16 9 23 16 16 23 9 16Z" fill="url(#g)"/>
+      </svg>
+      <span class="brand-name">Auralis</span>
+      <span class="brand-tag">Design Intelligence</span>
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/#method">Methodology</a>
+      <a href="/#api">API</a>
+      <span class="pill">v2.4</span>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- IDLE -->
+    <section id="view-idle" class="view">
+      <div class="hero">
+        <p class="eyebrow"><span class="dot"></span> Website Design Intelligence</p>
+        <h1>See your website the way your <em>customers</em> do.</h1>
+        <p class="lede">Auralis inspects any website against <strong>58 design, trust and conversion checkpoints</strong> and returns a prioritised, consultant-grade plan to make it more attractive — in under a minute.</p>
+
+        <form id="audit-form" class="audit-form" novalidate>
+          <label for="url-input" class="sr-only">Website address</label>
+          <div class="input-shell">
+            <span class="prefix">https://</span>
+            <input id="url-input" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourcompany.com" required>
+            <button type="submit" class="btn btn-primary">
+              Run audit
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </form>
+        <p class="hint">No sign-up. No installation on the audited site. Read-only analysis.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step"><span class="num">01</span><h3>Inspect</h3><p>We load the page, its stylesheets and metadata exactly as a visitor's browser receives them.</p></div>
+        <div class="step"><span class="num">02</span><h3>Evaluate</h3><p>58 weighted heuristics score first impression, visual craft, trust, mobile, content and speed.</p></div>
+        <div class="step"><span class="num">03</span><h3>Prioritise</h3><p>Every issue is ranked by business impact versus effort, so the team knows exactly what to fix first.</p></div>
+      </div>
+
+      <section id="method" class="method">
+        <div class="section-head">
+          <p class="eyebrow">Methodology</p>
+          <h2>Eight lenses. One clear verdict.</h2>
+        </div>
+        <div id="method-grid" class="method-grid"></div>
+      </section>
+
+      <section id="api" class="api">
+        <div class="section-head">
+          <p class="eyebrow">For developers</p>
+          <h2>Automate audits with the API or CLI.</h2>
+        </div>
+        <div class="code-grid">
+          <pre class="code"><span class="c"># REST</span>
+curl -X POST http://localhost:4310/api/audit \
+  -H "Content-Type: application/json" \
+  -d '{"url":"example.com"}'</pre>
+          <pre class="code"><span class="c"># Command line</span>
+npx auralis example.com
+npx auralis example.com --out report.json</pre>
+        </div>
+      </section>
+    </section>
+
+    <!-- LOADING -->
+    <section id="view-loading" class="view" hidden>
+      <div class="loader-card">
+        <div class="scanner" aria-hidden="true"><span></span></div>
+        <p class="eyebrow">Auditing</p>
+        <h2 id="loading-host" class="loading-host">—</h2>
+        <ol id="loading-steps" class="loading-steps">
+          <li>Connecting securely to the website</li>
+          <li>Downloading page markup &amp; stylesheets</li>
+          <li>Mapping layout, typography &amp; colour system</li>
+          <li>Running 58 design &amp; conversion checkpoints</li>
+          <li>Prioritising recommendations</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- REPORT -->
+    <section id="view-report" class="view" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="brand small">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 30 16 16 30 2 16Z" fill="none" stroke="#ff7a4d" stroke-width="2.2"/><path d="M16 9 23 16 16 23 9 16Z" fill="#ff7a4d"/></svg>
+      <span class="brand-name">Auralis</span>
+    </div>
+    <p>© <span id="year"></span> Auralis Labs. Website Design Intelligence.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

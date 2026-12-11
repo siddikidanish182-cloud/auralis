@@ -1,0 +1,33 @@
+{
+  "name": "auralis",
+  "version": "2.4.0",
+  "description": "Auralis — Website Design Intelligence. Audits any website and delivers a prioritised, consultant-grade plan to make it more attractive, trustworthy and conversion-ready.",
+  "type": "module",
+  "main": "src/core/engine.js",
+  "bin": {
+    "auralis": "bin/auralis.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "audit": "node bin/auralis.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "website-audit",
+    "design-review",
+    "ux",
+    "conversion",
+    "accessibility",
+    "seo"
+  ],
+  "author": "Auralis Labs",
+  "license": "MIT",
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "express": "^4.21.2"
+  }
+}
